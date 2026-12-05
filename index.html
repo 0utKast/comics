@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0utKast Comics — Free Bilingual Digital Graphic Novels (ES &amp; EN)</title>
+  <meta name="description" content="Free full-color bilingual (Spanish & English) graphic novels & companion comics by 0utKast. Read online in single-page, dual-book spread, or vertical scroll mode, or download PDF and CBZ." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800;900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#catalog" data-i18n="skipToCatalog">Saltar al catálogo</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="0utKast Comics Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 20 7 20 17 12 22 4 17 4 7"></polygon>
+            <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">0UTKAST <span class="brand-accent">COMICS</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#catalog" class="nav-link" data-i18n="navCatalog">Catálogo</a>
+        <a href="#about" class="nav-link" data-i18n="navAbout">Edición Abierta</a>
+        <a href="https://github.com/0utKast/comics" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="heroSection" aria-labelledby="heroTitle">
+      <div class="hero-backdrop" id="heroBackdrop" aria-hidden="true"></div>
+      <div class="hero-container">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="heroIssueTag">ISSUE #04 · DESTACADO</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">El Credo de un Netrunner</h1>
+          <p class="hero-subtitle" id="heroSubtitle">Siete Máximas · Más Allá del Muro Negro</p>
+          <p class="hero-synopsis" id="heroSynopsis"></p>
+
+          <div class="hero-actions" id="heroActions"></div>
+
+          <div class="hero-stats" id="heroStats" aria-label="Collection statistics"></div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="cover-frame" id="heroCoverFrame">
+            <img id="heroCoverImg" src="assets/covers/netrunners-creed_es.webp" alt="Featured Comic Cover" width="600" height="900" />
+            <span class="cover-badge" id="heroPagesBadge">45 PÁGINAS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog" aria-labelledby="catalogHeading">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" data-i18n="catalogKicker">ARCHIVO COMPLETO · LECTURA GRATUITA</span>
+          <h2 class="section-title" id="catalogHeading" data-i18n="catalogTitle">Biblioteca de Novelas Gráficas</h2>
+        </div>
+
+        <div class="filter-bar" id="filterBar" role="group" aria-label="Universe filter">
+          <button type="button" class="filter-chip is-active" data-filter="all" data-i18n="filterAll">Todas (4)</button>
+          <button type="button" class="filter-chip" data-filter="cyberpunk2077">Cyberpunk 2077</button>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="aboutHeading">
+      <div class="about-card">
+        <div class="about-col">
+          <span class="section-kicker" data-i18n="aboutKicker">TRANSPARENCIA Y PERMISOS ABIERTOS</span>
+          <h2 class="section-title" id="aboutHeading" data-i18n="aboutTitle">Novelas Gráficas 100 % Gratuitas</h2>
+          <p class="about-text" data-i18n="aboutBody"></p>
+        </div>
+        <div class="about-features">
+          <div class="feature-pill">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M2 6h6a4 4 0 0 1 4 4v10a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 6h-6a4 4 0 0 0-4 4v10a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <div>
+              <strong data-i18n="feat1Title">Lector Triple Modo</strong>
+              <span data-i18n="feat1Desc">Página única, libro doble página y scroll vertical sin cortes.</span>
+            </div>
+          </div>
+          <div class="feature-pill">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <div>
+              <strong data-i18n="feat2Title">Descarga PDF y CBZ</strong>
+              <span data-i18n="feat2Desc">Ediciones completas en Español e Inglés alojadas en GitHub Releases.</span>
+            </div>
+          </div>
+          <div class="feature-pill">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <div>
+              <strong data-i18n="feat3Title">Ecosistema Transmedia</strong>
+              <span data-i18n="feat3Desc">Enlace directo al mod jugable en Nexus Mods y a los cortos en 4K.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p data-i18n="footerCopy"></p>
+      <p class="footer-legal" data-i18n="footerLegal"></p>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Multi-Mode Comic Reader -->
+  <div class="reader-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
+    <div class="reader-topbar">
+      <div class="reader-left">
+        <button type="button" class="icon-btn" id="readerCloseBtn" aria-label="Close reader">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span class="btn-label" data-i18n="readerClose">Cerrar</span>
+        </button>
+        <div class="reader-meta">
+          <span class="reader-issue" id="readerIssue">ISSUE #04</span>
+          <h2 class="reader-title" id="readerTitle">El Credo de un Netrunner</h2>
+        </div>
+      </div>
+
+      <div class="reader-center">
+        <div class="segmented" role="group" aria-label="Reading Mode">
+          <button type="button" class="seg-btn is-active" data-mode="single" id="modeSingleBtn" title="Single page">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"></rect></svg>
+            <span data-i18n="modeSingle">1 Pág</span>
+          </button>
+          <button type="button" class="seg-btn" data-mode="spread" id="modeSpreadBtn" title="Dual book spread">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h8a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"></path><path d="M22 5h-8a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h8z"></path></svg>
+            <span data-i18n="modeSpread">Doble</span>
+          </button>
+          <button type="button" class="seg-btn" data-mode="vertical" id="modeVerticalBtn" title="Vertical scroll">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="8" rx="1"></rect><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg>
+            <span data-i18n="modeVertical">Scroll</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="reader-right">
+        <button type="button" class="icon-btn" id="readerLangBtn" aria-label="Switch comic language">
+          <span id="readerLangLabel">ES → EN</span>
+        </button>
+        <button type="button" class="icon-btn" id="readerThumbsBtn" aria-label="Toggle page thumbnails">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect>
+          </svg>
+        </button>
+        <a class="icon-btn" id="readerPdfLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Download PDF">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-label">PDF</span>
+        </a>
+        <button type="button" class="icon-btn hide-mobile" id="readerFullscreenBtn" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="reader-body">
+      <aside class="thumb-drawer" id="thumbDrawer" hidden>
+        <div class="thumb-drawer-head">
+          <span data-i18n="pagesIndex">Páginas</span>
+          <button type="button" class="icon-btn compact" id="thumbCloseBtn" aria-label="Close thumbnails">✕</button>
+        </div>
+        <div class="thumb-grid" id="thumbGrid"></div>
+      </aside>
+
+      <div class="reader-stage" id="readerStage">
+        <button type="button" class="nav-zone nav-prev" id="navPrevZone" aria-label="Previous page">
+          <span class="nav-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </span>
+        </button>
+
+        <div class="page-viewport" id="pageViewport"></div>
+
+        <button type="button" class="nav-zone nav-next" id="navNextZone" aria-label="Next page">
+          <span class="nav-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="reader-bottombar" id="readerBottombar">
+      <button type="button" class="step-btn" id="prevPageBtn" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="scrubber-wrap">
+        <input type="range" id="pageScrubber" min="1" max="45" value="1" aria-label="Page scrubber" />
+        <span class="page-counter" id="pageCounter">1 / 45</span>
+      </div>
+      <button type="button" class="step-btn" id="nextPageBtn" aria-label="Next page">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

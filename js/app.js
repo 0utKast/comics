@@ -2,8 +2,12 @@
   const I18N = {
     es: {
       skipToCatalog: "Saltar al catálogo",
+      navHub: "← La Central",
+      navHighlights: "Destacadas",
+      navCommunity: "Comunidad",
       navCatalog: "Catálogo",
       navAbout: "Edición Abierta",
+      footerHub: "La Central",
       heroFeatured: "DESTACADO",
       pagesUpper: "PÁGINAS",
       readOnline: "Leer Online",
@@ -41,8 +45,12 @@
     },
     en: {
       skipToCatalog: "Skip to catalog",
+      navHub: "← Main Hub",
+      navHighlights: "Highlights",
+      navCommunity: "Community",
       navCatalog: "Catalog",
       navAbout: "Open Edition",
+      footerHub: "Main Hub",
       heroFeatured: "FEATURED",
       pagesUpper: "PAGES",
       readOnline: "Read Online",
@@ -94,7 +102,7 @@
   }
 
   function detectInitialLang() {
-    const saved = localStorage.getItem("outkast_comics_lang");
+    const saved = localStorage.getItem("outkast_lang") || localStorage.getItem("outkast_comics_lang");
     if (saved === "es" || saved === "en") return saved;
     const navLang = (navigator.language || "en").toLowerCase();
     return navLang.startsWith("es") ? "es" : "en";
@@ -111,12 +119,13 @@
 
   function applyStaticI18n() {
     document.documentElement.lang = state.lang;
+    const dict = I18N[state.lang] || {};
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
       if (k === "filterAll" && state.catalog) {
         el.textContent = `${t("filterAll")} (${state.catalog.comics.length})`;
-      } else {
-        el.textContent = t(k);
+      } else if (k && Object.prototype.hasOwnProperty.call(dict, k)) {
+        el.textContent = dict[k];
       }
     });
     document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -388,6 +397,7 @@
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.lang = btn.dataset.lang;
+        localStorage.setItem("outkast_lang", state.lang);
         localStorage.setItem("outkast_comics_lang", state.lang);
         applyStaticI18n();
         renderHero();

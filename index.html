@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800;900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261206" />
 </head>
 <body>
   <a class="skip-link" href="#catalog" data-i18n="skipToCatalog">Saltar al catálogo</a>
@@ -27,10 +27,15 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="https://0utkast.github.io/" class="nav-link nav-hub" data-i18n="navHub">← La Central</a>
+        <a href="https://0utkast.github.io/highlights/" class="nav-link" data-i18n="navHighlights">Destacadas</a>
+        <a href="https://0utkast.github.io/community/" class="nav-link" data-i18n="navCommunity">Comunidad</a>
         <a href="#catalog" class="nav-link" data-i18n="navCatalog">Catálogo</a>
         <a href="#about" class="nav-link" data-i18n="navAbout">Edición Abierta</a>
         <a href="https://github.com/0utKast/comics" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
       </nav>
+
+      <a href="https://0utkast.github.io/" class="mobile-hub-link" data-i18n="navHub">← La Central</a>
 
       <div class="lang-switch" role="group" aria-label="Language Switcher">
         <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
@@ -129,6 +134,13 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
+      <div class="footer-links">
+        <a href="https://0utkast.github.io/" data-i18n="footerHub">La Central</a>
+        <a href="https://0utkast.github.io/highlights/" data-i18n="navHighlights">Destacadas</a>
+        <a href="https://0utkast.github.io/community/" data-i18n="navCommunity">Comunidad</a>
+        <a href="https://0utkast.github.io/feed.xml">RSS</a>
+        <a href="https://github.com/0utKast" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
       <p data-i18n="footerCopy"></p>
       <p class="footer-legal" data-i18n="footerLegal"></p>
     </div>
@@ -235,6 +247,6 @@
     </div>
   </div>
 
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=20261206"></script>
 </body>
 </html>

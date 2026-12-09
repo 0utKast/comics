@@ -26,7 +26,7 @@
       filterAll: "Todas",
       aboutKicker: "TRANSPARENCIA Y PERMISOS ABIERTOS",
       aboutTitle: "Novelas Gráficas 100 % Gratuitas",
-      aboutBody: "Todas las novelas gráficas de esta biblioteca acompañan a sus respectivas expansiones narrativas para Cyberpunk 2077 (Juego Base 2.x). Están publicadas sin ánimo de lucro bajo las Fan Content Guidelines de CD Projekt RED y el código abierto del pipeline se comparte bajo licencia MIT.",
+      aboutBody: "Todas las novelas gráficas de esta biblioteca acompañan a sus respectivas expansiones narrativas para Starfield y Cyberpunk 2077 (Juegos Base). Están publicadas sin ánimo de lucro bajo las directrices comunitarias de Bethesda Game Studios / CD Projekt RED y el código abierto del pipeline se comparte bajo licencia MIT.",
       feat1Title: "Lector Triple Modo",
       feat1Desc: "Página única, libro a doble página y scroll vertical fluido.",
       feat2Title: "Descarga PDF y CBZ",
@@ -34,7 +34,7 @@
       feat3Title: "Ecosistema Transmedia",
       feat3Desc: "Acceso directo al mod en Nexus Mods y a los cortos animados 4K.",
       footerCopy: "0utKast Comics · Biblioteca digital gratuita en Español e Inglés.",
-      footerLegal: "Obra de fans gratuita no comercial creada para la comunidad de Cyberpunk 2077 (CD Projekt RED / R. Talsorian Games). Scripts del portal y pipeline bajo licencia MIT.",
+      footerLegal: "Obra de fans gratuita no comercial creada para las comunidades de Starfield (Bethesda Game Studios) y Cyberpunk 2077 (CD Projekt RED / R. Talsorian Games). Scripts del portal y pipeline bajo licencia MIT.",
       readerClose: "Cerrar",
       modeSingle: "1 Pág",
       modeSpread: "Doble",
@@ -70,7 +70,7 @@
       filterAll: "All",
       aboutKicker: "TRANSPARENCY & OPEN PERMISSIONS",
       aboutTitle: "100% Free Companion Graphic Novels",
-      aboutBody: "Every graphic novel in this library adapts its companion Cyberpunk 2077 (2.x Base Game) quest expansion. Published strictly free and non-commercial under CD Projekt RED's Fan Content Guidelines, with open-source portal and comic pipeline scripts under MIT.",
+      aboutBody: "Every graphic novel in this library adapts its companion Starfield or Cyberpunk 2077 Base Game quest expansion. Published strictly free and non-commercial under community fan content guidelines, with open-source portal and comic pipeline scripts under MIT.",
       feat1Title: "Three Reading Modes",
       feat1Desc: "Single page, dual-page book spread, and continuous vertical scroll.",
       feat2Title: "PDF & CBZ Downloads",
@@ -78,7 +78,7 @@
       feat3Title: "Transmedia Ecosystem",
       feat3Desc: "Direct links to the playable Nexus Mods release and 4K YouTube videos.",
       footerCopy: "0utKast Comics · Free bilingual English & Spanish digital graphic novel library.",
-      footerLegal: "Free non-commercial fan work created for the Cyberpunk 2077 community (CD Projekt RED / R. Talsorian Games). Portal & pipeline code released under MIT License.",
+      footerLegal: "Free non-commercial fan work created for the Starfield (Bethesda Game Studios) and Cyberpunk 2077 (CD Projekt RED / R. Talsorian Games) communities. Portal & pipeline code released under MIT License.",
       readerClose: "Close",
       modeSingle: "1 Page",
       modeSpread: "Spread",
@@ -154,6 +154,12 @@
     const ytUrl = state.lang === "es"
       ? (heroComic.links.youtubeShortEs || heroComic.links.youtubeTrailer)
       : (heroComic.links.youtubeShortEn || heroComic.links.youtubeTrailer);
+    const nexusBtnHtml = heroComic.links.nexus
+      ? `<a class="btn btn-secondary" href="${heroComic.links.nexus}" target="_blank" rel="noopener noreferrer">${t("nexusMod")}</a>`
+      : "";
+    const ytBtnHtml = ytUrl
+      ? `<a class="btn btn-secondary" href="${ytUrl}" target="_blank" rel="noopener noreferrer">${t("watchShort")}</a>`
+      : "";
 
     $("heroActions").innerHTML = `
       <button type="button" class="btn btn-primary" id="heroReadBtn">
@@ -163,12 +169,8 @@
       <a class="btn btn-secondary" href="${dl.pdfUrl}" target="_blank" rel="noopener noreferrer">
         PDF (${dl.pdfSizeMb} MB)
       </a>
-      <a class="btn btn-secondary" href="${ytUrl}" target="_blank" rel="noopener noreferrer">
-        ${t("watchShort")}
-      </a>
-      <a class="btn btn-secondary" href="${heroComic.links.nexus}" target="_blank" rel="noopener noreferrer">
-        ${t("nexusMod")}
-      </a>
+      ${ytBtnHtml}
+      ${nexusBtnHtml}
     `;
 
     $("heroReadBtn").onclick = () => openReader(heroComic.slug, state.lang, resumeP || 1);
@@ -196,6 +198,11 @@
       const ytMain = ytShort || c.links.youtubeTrailer;
       const ytLabel = ytShort ? t("watchShort") : t("watchTrailer");
       const tagsHtml = m.tags.map((tg) => `<span class="tag">${tg}</span>`).join("");
+      const extLinks = [
+        c.links.nexus ? `<a class="ext-link" href="${c.links.nexus}" target="_blank" rel="noopener noreferrer">${t("nexusMod")} ↗</a>` : "",
+        ytMain ? `<a class="ext-link" href="${ytMain}" target="_blank" rel="noopener noreferrer">${ytLabel} ↗</a>` : "",
+        c.links.github ? `<a class="ext-link" href="${c.links.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : "",
+      ].filter(Boolean).join("\n                ");
 
       return `
         <article class="comic-card" data-slug="${c.slug}">
@@ -224,9 +231,7 @@
                 <a class="btn btn-secondary" href="${dl.cbzUrl}" target="_blank" rel="noopener noreferrer">CBZ · ${dl.cbzSizeMb} MB</a>
               </div>
               <div class="card-ext-links">
-                <a class="ext-link" href="${c.links.nexus}" target="_blank" rel="noopener noreferrer">${t("nexusMod")} ↗</a>
-                <a class="ext-link" href="${ytMain}" target="_blank" rel="noopener noreferrer">${ytLabel} ↗</a>
-                <a class="ext-link" href="${c.links.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                ${extLinks}
               </div>
             </div>
           </div>
@@ -354,6 +359,12 @@
     const yt = lang === "es"
       ? (comic.links.youtubeShortEs || comic.links.youtubeTrailer)
       : (comic.links.youtubeShortEn || comic.links.youtubeTrailer);
+    const nexusActionHtml = comic.links.nexus
+      ? `<a class="btn btn-secondary" href="${comic.links.nexus}" target="_blank" rel="noopener noreferrer">Nexus Mods</a>`
+      : "";
+    const ytActionHtml = yt
+      ? `<a class="btn btn-secondary" href="${yt}" target="_blank" rel="noopener noreferrer">YouTube 4K</a>`
+      : "";
     return `
       <div class="end-card">
         <h3>${t("finishedTitle")}</h3>
@@ -361,8 +372,8 @@
         <div class="end-card-actions">
           <a class="btn btn-primary" href="${dl.pdfUrl}" target="_blank" rel="noopener noreferrer">PDF (${dl.pdfSizeMb} MB)</a>
           <a class="btn btn-secondary" href="${dl.cbzUrl}" target="_blank" rel="noopener noreferrer">CBZ (${dl.cbzSizeMb} MB)</a>
-          <a class="btn btn-secondary" href="${yt}" target="_blank" rel="noopener noreferrer">YouTube 4K</a>
-          <a class="btn btn-secondary" href="${comic.links.nexus}" target="_blank" rel="noopener noreferrer">Nexus Mods</a>
+          ${ytActionHtml}
+          ${nexusActionHtml}
         </div>
       </div>
     `;

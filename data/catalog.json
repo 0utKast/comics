@@ -173,8 +173,8 @@
         ]
       },
       "links": {
-        "nexus": null,
-        "github": null,
+        "nexus": "https://www.nexusmods.com/starfield/mods/19077",
+        "github": "https://github.com/0utKast/starfield-vascos-secret",
         "youtubeTrailer": "https://youtu.be/xjc0WCQw45U",
         "youtubeShortEn": "https://youtu.be/ILAREshz_t0",
         "youtubeShortEs": "https://youtu.be/xG0sz-8B3Vg"

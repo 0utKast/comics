@@ -5,7 +5,9 @@
       navHub: "← La Central",
       navHighlights: "Destacadas",
       navShorts: "Cortos 4K",
+      navGames: "Juegos",
       navBooks: "Libros",
+      navArchive: "Archivo",
       navCommunity: "Comunidad",
       navCatalog: "Catálogo",
       navAbout: "Edición Abierta",
@@ -27,7 +29,7 @@
       filterAll: "Todas",
       aboutKicker: "TRANSPARENCIA Y PERMISOS ABIERTOS",
       aboutTitle: "Novelas Gráficas 100 % Gratuitas",
-      aboutBody: "Todas las novelas gráficas de esta biblioteca acompañan a sus respectivas expansiones narrativas para Starfield y Cyberpunk 2077 (Juegos Base). Están publicadas sin ánimo de lucro bajo las directrices comunitarias de Bethesda Game Studios / CD Projekt RED y el código abierto del pipeline se comparte bajo licencia MIT.",
+      aboutBody: "Todas las novelas gráficas de esta biblioteca acompañan a sus respectivas expansiones narrativas para Fallout 4, Starfield y Cyberpunk 2077 (Juegos Base). Están publicadas sin ánimo de lucro bajo las directrices comunitarias de Bethesda Game Studios / CD Projekt RED y el código abierto del pipeline se comparte bajo licencia MIT.",
       feat1Title: "Lector Triple Modo",
       feat1Desc: "Página única, libro a doble página y scroll vertical fluido.",
       feat2Title: "Descarga PDF y CBZ",
@@ -35,7 +37,7 @@
       feat3Title: "Ecosistema Transmedia",
       feat3Desc: "Acceso directo al mod en Nexus Mods y a los cortos animados 4K.",
       footerCopy: "0utKast Comics · Biblioteca digital gratuita en Español e Inglés.",
-      footerLegal: "Obra de fans gratuita no comercial creada para las comunidades de Starfield (Bethesda Game Studios) y Cyberpunk 2077 (CD Projekt RED / R. Talsorian Games). Scripts del portal y pipeline bajo licencia MIT.",
+      footerLegal: "Obra de fans gratuita no comercial creada para las comunidades de Fallout 4, Starfield (Bethesda Game Studios) y Cyberpunk 2077 (CD Projekt RED / R. Talsorian Games). Scripts del portal y pipeline bajo licencia MIT.",
       readerClose: "Cerrar",
       modeSingle: "1 Pág",
       modeSpread: "Doble",
@@ -50,7 +52,9 @@
       navHub: "← Main Hub",
       navHighlights: "Highlights",
       navShorts: "4K Shorts",
+      navGames: "Games",
       navBooks: "Books",
+      navArchive: "Archive",
       navCommunity: "Community",
       navCatalog: "Catalog",
       navAbout: "Open Edition",
@@ -72,7 +76,7 @@
       filterAll: "All",
       aboutKicker: "TRANSPARENCY & OPEN PERMISSIONS",
       aboutTitle: "100% Free Companion Graphic Novels",
-      aboutBody: "Every graphic novel in this library adapts its companion Starfield or Cyberpunk 2077 Base Game quest expansion. Published strictly free and non-commercial under community fan content guidelines, with open-source portal and comic pipeline scripts under MIT.",
+      aboutBody: "Every graphic novel in this library adapts its companion Fallout 4, Starfield, or Cyberpunk 2077 Base Game quest expansion. Published strictly free and non-commercial under community fan content guidelines, with open-source portal and comic pipeline scripts under MIT.",
       feat1Title: "Three Reading Modes",
       feat1Desc: "Single page, dual-page book spread, and continuous vertical scroll.",
       feat2Title: "PDF & CBZ Downloads",
@@ -80,7 +84,7 @@
       feat3Title: "Transmedia Ecosystem",
       feat3Desc: "Direct links to the playable Nexus Mods release and 4K YouTube videos.",
       footerCopy: "0utKast Comics · Free bilingual English & Spanish digital graphic novel library.",
-      footerLegal: "Free non-commercial fan work created for the Starfield (Bethesda Game Studios) and Cyberpunk 2077 (CD Projekt RED / R. Talsorian Games) communities. Portal & pipeline code released under MIT License.",
+      footerLegal: "Free non-commercial fan work created for the Fallout 4, Starfield (Bethesda Game Studios), and Cyberpunk 2077 (CD Projekt RED / R. Talsorian Games) communities. Portal & pipeline code released under MIT License.",
       readerClose: "Close",
       modeSingle: "1 Page",
       modeSpread: "Spread",
@@ -501,7 +505,7 @@
 
   async function init() {
     state.lang = detectInitialLang();
-    const res = await fetch("data/catalog.json");
+    const res = await fetch("data/catalog.json", { cache: "no-store" });
     state.catalog = await res.json();
     applyStaticI18n();
     renderHero();
